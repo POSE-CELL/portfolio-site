@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="李思孝的新人工作记录与报告工作台" />
+    <title>New Hire Studio | Sixiao Li</title>
+    <link rel="stylesheet" href="./dashboard.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="../index.html" aria-label="返回作品集">
+          <span class="brand-mark">SL</span>
+          <span><strong>NEW HIRE STUDIO</strong><small>Sixiao Li / Work Log</small></span>
+        </a>
+        <div class="topbar-actions">
+          <button class="text-button" id="export-button" type="button">备份数据 <span>↗</span></button>
+          <button class="text-button" id="import-button" type="button">恢复数据</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+          <button class="text-button" id="reset-button" type="button">清空记录</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="intro-row">
+          <div>
+            <p class="kicker">DAILY WORK SYSTEM / 01</p>
+            <h1>今天做什么，做完留下什么。</h1>
+            <p class="intro-note">把每天的工作留下来，自动整理成能直接发给领导的日报、周报和月报。</p>
+          </div>
+          <div class="brand-switcher" role="tablist" aria-label="选择品牌">
+            <button class="brand-tab is-active" data-brand="hulala" type="button">Hulala Home<small>AI / 电商场景</small></button>
+            <button class="brand-tab" data-brand="zg" type="button">Z Gallerie<small>实拍 / 高级控光</small></button>
+          </div>
+        </section>
+
+        <section class="status-row" aria-label="工作状态">
+          <div><span class="status-label">当前品牌</span><strong id="active-brand-label">Hulala Home</strong></div>
+          <div><span class="status-label">累计记录</span><strong id="record-count">0</strong><span class="status-unit">条</span></div>
+          <div><span class="status-label">本月完成</span><strong id="month-count">0</strong><span class="status-unit">条</span></div>
+          <div class="save-indicator"><span class="status-dot"></span><span id="save-state">自动保存到本机</span></div>
+        </section>
+
+        <section class="work-grid">
+          <section class="panel record-panel">
+            <div class="panel-heading">
+              <div><p class="kicker">WORK LOG</p><h2>记录今天</h2></div>
+              <span class="panel-hint">写事实，不用先组织语言</span>
+            </div>
+            <form id="record-form">
+              <div class="form-grid form-grid--two">
+                <label>日期<input id="record-date" type="date" required /></label>
+                <label>品牌<select id="record-brand"><option value="hulala">Hulala Home</option><option value="zg">Z Gallerie</option></select></label>
+              </div>
+              <label>项目 / 产品<input id="record-project" type="text" placeholder="例：某款沙发 / 客厅场景 / AI 场景测试" required /></label>
+              <label>今天完成了什么<textarea id="record-work" rows="4" placeholder="例：完成沙发三分之四主图拍摄，调整了侧面柔光和地面阴影。" required></textarea></label>
+              <label>产出 / 结果<textarea id="record-result" rows="3" placeholder="例：交付 8 张图片，已通过第一轮审核。"></textarea></label>
+              <details class="optional-fields">
+                <summary>更多拍摄信息 <span>+</span></summary>
+                <div class="form-grid form-grid--two optional-fields-grid">
+                  <label>拍摄类型<select id="record-shoot-type"><option value="">未选择</option><option>白底图</option><option>场景图</option><option>主图视频</option><option>卖点视频</option><option>安装视频</option><option>社媒内容</option><option>品牌片</option><option>AI 场景图</option></select></label>
+                  <label>投放平台<select id="record-platform"><option value="">未选择</option><option>Amazon</option><option>Wayfair</option><option>独立站</option><option>小红书</option><option>B站</option><option>其他平台</option></select></label>
+                  <label>画幅<select id="record-aspect"><option value="">未选择</option><option>1:1</option><option>4:5</option><option>16:9</option><option>9:16</option><option>3:2</option></select></label>
+                  <label>灯光方案<input id="record-lighting" type="text" placeholder="例：左前方大柔光 + 右侧白板" /></label>
+                  <label>使用设备<input id="record-equipment" type="text" placeholder="例：Z7II / 50mm / 柔光箱" /></label>
+                  <label>产出数量<input id="record-output-count" type="number" min="0" placeholder="例：8" /></label>
+                  <label>修改次数<input id="record-revision-count" type="number" min="0" placeholder="例：1" /></label>
+                  <label>审核状态<select id="record-status"><option value="进行中">进行中</option><option value="待审核">待审核</option><option value="已通过">已通过</option><option value="已交付">已交付</option></select></label>
+                </div>
+              </details>
+              <div class="form-grid form-grid--two">
+                <label>问题 / 待确认<textarea id="record-issue" rows="3" placeholder="没有就填“无”。"></textarea></label>
+                <label>下一步<textarea id="record-next" rows="3" placeholder="例：明天补拍局部材质图。"></textarea></label>
+              </div>
+              <div class="form-actions"><button class="solid-button" type="submit">保存今天的记录</button><button class="text-button" id="clear-form" type="button">清空表单</button></div>
+            </form>
+          </section>
+
+          <section class="panel report-panel">
+            <div class="panel-heading">
+              <div><p class="kicker">REPORT BUILDER</p><h2>生成报告</h2></div>
+              <span class="panel-hint">根据已保存的记录汇总</span>
+            </div>
+            <div class="report-controls">
+              <div class="report-tabs" role="tablist" aria-label="报告类型">
+                <button class="report-tab is-active" data-period="day" type="button">日报</button>
+                <button class="report-tab" data-period="week" type="button">周报</button>
+                <button class="report-tab" data-period="month" type="button">月报</button>
+              </div>
+              <div class="report-date-wrap"><span id="report-scope-note">日报统计当天</span><label class="report-date-label">统计日期<input id="report-date" type="date" /></label></div>
+            </div>
+            <div class="report-actions"><button class="outline-button" id="generate-report" type="button">生成报告</button><button class="solid-button" id="copy-report" type="button">复制优化版</button></div>
+            <div class="report-output" id="report-output"><p class="report-placeholder">保存几条工作记录后，点击“生成报告”。</p></div>
+            <div class="tree-actions" id="tree-actions" hidden>
+              <span>思维树</span>
+              <button class="text-button" id="toggle-tree-edit" type="button">开启拖拽</button>
+              <button class="text-button" id="export-tree-png" type="button">导出 PNG <span>↓</span></button>
+              <button class="text-button" id="export-tree-xmind" type="button">导出 XMind <span>↓</span></button>
+            </div>
+          </section>
+        </section>
+
+        <section class="recent-section">
+          <div class="section-heading"><div><p class="kicker">RECENT LOGS</p><h2>最近记录</h2></div><span class="panel-hint">可随时修改或删除</span></div>
+          <div class="recent-list" id="recent-list"><p class="empty-state">还没有记录。今天完成第一项工作后，就从这里开始。</p></div>
+        </section>
+
+        <section class="training-section" id="training">
+          <div class="section-heading training-heading">
+            <div><p class="kicker">TRAINING LIBRARY</p><h2>新人训练</h2><p class="section-subtitle">把之前的品牌训练软件放进同一个工作台，需要时打开，不打断日常记录。</p></div>
+            <div class="training-tabs" role="tablist" aria-label="品牌训练资料">
+              <button class="training-tab is-active" data-training-brand="hulala" type="button">Hulala Home<small>AI / 白底图</small></button>
+              <button class="training-tab" data-training-brand="zg" type="button">Z Gallerie<small>实拍 / 控光</small></button>
+            </div>
+          </div>
+          <div id="training-content"></div>
+        </section>
+
+        <footer class="app-footer"><span>Sixiao Li / 2026</span><span>本机保存，不上传图片。换电脑：复制整个文件夹，再导入备份数据。</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./training.js"></script>
+    <script src="./dashboard.js"></script>
+  </body>
+</html>
